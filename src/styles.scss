@@ -1,0 +1,367 @@
+$bg-color: #f4f5f9;
+$black-blue: #42567a;
+
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  box-sizing: border-box;
+  font-family: "PT Sans";
+  background-color: $bg-color;
+  color: $black-blue;
+}
+
+#root {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+}
+
+.container {
+  position: relative;
+  height: 100%;
+  min-width: 1000px;
+  max-width: 1440px;
+  grid-column: 5 / -3;
+  border-left: 1px solid rgba($black-blue, 0.1);
+  border-right: 1px solid rgba($black-blue, 0.1);
+}
+
+.title {
+  position: relative;
+  font-weight: bold;
+  font-size: clamp(28px, 2.92vw, 56px);
+  line-height: 120%;
+  width: 353px;
+  margin: 0;
+  margin-top: 170px;
+  margin-left: 80px;
+
+  &::before {
+    position: absolute;
+    left: -81px;
+    content: "";
+    height: 100%;
+    width: 5px;
+    background: linear-gradient(to bottom, #3877ee, #ef5da8);
+  }
+}
+
+.vertical-line {
+  border-left: 1px solid rgba($black-blue, 0.1);
+  height: 100%;
+  width: 1px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+
+.horizontal-line {
+  border-top: 1px solid rgba($black-blue, 0.1);
+  width: 100%;
+  height: 1px;
+  position: absolute;
+  top: 480px;
+}
+
+.circle {
+  position: absolute;
+  width: 530px;
+  height: 530px;
+  border: 1px solid rgba($black-blue, 0.2);
+  border-radius: 50%;
+  top: 215px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  .circle-inner {
+    position: "relative";
+    width: 530px;
+    height: 530px;
+    transform-origin: "center center";
+  }
+
+  .dot {
+    position: absolute;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $black-blue;
+    font-size: 0;
+    font-family: inherit;
+
+    transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease,
+      border 0.3s ease, font-size 0.3s ease;
+
+    &:hover,
+    &.active {
+      width: 56px;
+      height: 56px;
+      background-color: #f4f5f9;
+      border: 1px solid rgba(48, 62, 88, 0.5);
+      font-size: 20px;
+      color: inherit;
+    }
+
+    .item-title {
+      position: absolute;
+
+      font-size: 20px;
+      font-weight: bold;
+      transform: translateX(42px);
+    }
+  }
+
+  .range {
+    z-index: -1;
+    position: absolute;
+    font-weight: bold;
+    font-size: clamp(100px, 10.42vw, 200px);
+    line-height: 160px;
+    user-select: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    .beginYear {
+      color: #5d5fef;
+    }
+    .endYear {
+      color: #ef5da8;
+    }
+  }
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 390px;
+  margin-left: 80px;
+
+  &-count {
+    font-size: 14px;
+  }
+
+  &-buttons {
+    display: flex;
+    gap: 20px;
+
+    button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: none;
+      border: 1px solid rgba($black-blue, 0.5);
+      border-radius: 50%;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      width: 50px;
+      height: 50px;
+
+      &:hover:not(.disabled) {
+        background-color: white;
+      }
+    }
+
+    .disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.slider {
+  margin-top: 56px;
+  margin-left: 80px;
+  margin-right: 80px;
+  position: relative;
+
+  button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: white;
+    border: none;
+    box-shadow: rgba($color: #3877ee, $alpha: 0.1) 15px;
+  }
+
+  &-prev {
+    left: -60px;
+  }
+
+  &-next {
+    right: -60px;
+  }
+
+  .hidden {
+    visibility: hidden;
+  }
+}
+
+.slide {
+  width: 320px;
+
+  &-year {
+    color: #3877ee;
+    font-size: clamp(16px, 1.3vw, 25px);
+    margin: 0;
+    margin-bottom: 15px;
+  }
+
+  &-text {
+    color: $black-blue;
+    font-size: clamp(14px, 1.04vw, 20px);
+    line-height: 30px;
+    margin: 0;
+  }
+}
+
+.custom-pagination {
+  display: none;
+}
+
+@media (max-width: 320px) {
+  #root {
+    display: block;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    min-width: 100%;
+    height: 100vh;
+    border: none;
+  }
+
+  .title {
+    font-size: 20px;
+    width: 125px;
+    margin-top: 60px;
+    margin-left: 20px;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .vertical-line {
+    display: none;
+  }
+
+  .horizontal-line {
+    top: 290px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+  }
+
+  .circle {
+    width: 0;
+    height: 0;
+    display: flex;
+
+    .circle-inner {
+      display: none;
+    }
+
+    .range {
+      order: -1;
+      font-size: 56px;
+    }
+  }
+
+  .controls {
+    order: 2;
+    margin-top: auto;
+    margin-left: 20px;
+    margin-bottom: 13px;
+    gap: 10px;
+
+    &-buttons {
+      gap: 8px;
+
+      button {
+        width: 25px;
+        height: 25px;
+
+        svg {
+          width: 4px;
+          height: 7px;
+
+          path {
+            stroke-width: 4px;
+          }
+        }
+      }
+    }
+  }
+
+  .slider {
+    margin: 200px 0 0 20px;
+    max-width: 300px;
+    position: static;
+
+    &-prev {
+      left: -10px;
+    }
+
+    &-next {
+      right: -10px;
+    }
+
+    button {
+      display: none;
+    }
+  }
+
+  .slide {
+    width: auto;
+    max-width: 220px;
+    min-width: 160px;
+
+    &-year {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    &-text {
+      font-size: 14px;
+      line-height: 145%;
+    }
+
+    &:not(.swiper-slide-active) {
+      opacity: 0.4;
+    }
+  }
+
+  .custom-pagination {
+    display: block;
+    position: absolute;
+    bottom: 23px !important;
+    left: 117px !important;
+    width: auto !important;
+
+    .swiper-pagination-bullet {
+      background-color: $black-blue !important;
+      opacity: 0.4 !important;
+    }
+
+    .swiper-pagination-bullet-active {
+      opacity: 1 !important;
+    }
+  }
+}
