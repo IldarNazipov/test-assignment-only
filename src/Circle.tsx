@@ -73,7 +73,7 @@ export const Circle = ({ items, currentItem, setCurrentItem }: Props) => {
         circleRef.current.querySelectorAll<HTMLElement>(".item-title")
       );
 
-      titles.forEach((t) => gsap.set(t, { autoAlpha: 0, y: 6 }));
+      titles.forEach((t) => gsap.set(t, { autoAlpha: 0 }));
 
       gsap.killTweensOf([circleRef.current, ...dots, ...titles]);
 
